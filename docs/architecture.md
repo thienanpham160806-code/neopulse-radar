@@ -1,6 +1,6 @@
 # Kiến trúc
 
-Hiện trạng 25/11/2026: **SSI FastConnect là nguồn chính** (giảng viên đã chấp thuận thay NEO API), **NEO API là nguồn dự phòng** (lớp kết nối hoàn chỉnh, chưa lấy được dữ liệu vì cần IP cố định). Bộ ghi chạy trên laptop của tác giả; bản web, API và bot chạy trên Vercel.
+Hiện trạng 25/11/2026: **SSI FastConnect là nguồn chính**, **NEO API là nguồn dự phòng** (lớp kết nối hoàn chỉnh, chưa lấy được dữ liệu vì cần IP cố định). Bộ ghi chạy trên laptop của tác giả; bản web, API và bot chạy trên Vercel.
 
 ```mermaid
 flowchart LR

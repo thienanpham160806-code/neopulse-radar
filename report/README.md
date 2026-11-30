@@ -6,17 +6,17 @@ Khuyến nghị 8–12 trang A4, không tính phụ lục.
 ## Tệp đã chuẩn bị
 
 - [Báo cáo PDF](K244141653_PhamNgocThienAn_BaoCao.pdf) và [bản Word để chỉnh sửa](K244141653_PhamNgocThienAn_BaoCao.docx).
-- [Video trình diễn](video/K244141653_PhamNgocThienAn_Demo.mp4), thời lượng 9 phút 26 giây, kèm [phụ đề tiếng Việt](video/K244141653_PhamNgocThienAn_Demo.srt).
+- [Video trình diễn](video/K244141653_PhamNgocThienAn_Demo.mp4), thời lượng 6 phút 19 giây, kèm [phụ đề tiếng Việt](video/K244141653_PhamNgocThienAn_Demo.srt).
 - [Số liệu tổng hợp](data/SUMMARY.md), [câu hỏi bảo vệ](defense_qa.md) và [ghi chú video](video/README.md).
 
 Dàn ý dưới đây chỉ ra **lấy nội dung ở đâu trong repo**. Báo cáo đã có số liệu, ảnh và phần công khai việc dùng AI hỗ trợ. Tác giả cần đọc lại, xác nhận thông tin cá nhân và giải thích được mọi công thức, quyết định thiết kế khi bảo vệ. Mục triển khai snapshot ban đầu được giữ như lịch sử; kiến trúc hiện tại có Ably và được mô tả ở phần bổ sung bên dưới cùng `docs/web_architecture.md`.
 
 | # | Phần | Viết gì | Nguồn trong repo |
 |---|---|---|---|
-| 1 | Tóm tắt điều hành (½ trang) | vấn đề · người dùng · giải pháp · dữ liệu SSI FastConnect (thay NEO API; giảng viên đã đồng ý, đề bài cho phép dùng nguồn nào cũng được miễn đáp ứng đủ yêu cầu) · phương pháp · kết quả chính | README mục "Kết quả chính", `report/data/SUMMARY.md` |
+| 1 | Tóm tắt điều hành (½ trang) | vấn đề · người dùng · giải pháp · dữ liệu SSI FastConnect (đề cho phép dùng SSI FastConnect hoặc NEO API) · phương pháp · kết quả chính | README mục "Kết quả chính", `report/data/SUMMARY.md` |
 | 2 | Vấn đề và nhu cầu người dùng | 3 câu hỏi nội phiên; vì sao bảng giá chưa trả lời được; khác gì công cụ sẵn có | README phần mở đầu, `PRODUCT.md` |
 | 3 | Thiết kế sản phẩm | sơ đồ kiến trúc; nhiệm vụ từng lớp; lý do chọn SQLite, tách bộ ghi, web Next.js + Ably, bot Telegram | `docs/architecture.md`, `docs/web_architecture.md` |
-| 4 | Dữ liệu | SSI FastConnect (nguồn chính): endpoint, kênh, tần suất, làm sạch; vì sao không dùng được NEO (IP cố định) và việc được chấp thuận thay thế; số phiên, bản ghi, độ phủ, khoảng trống | `docs/ssi_notes.md`, `docs/neo_api_notes.md`, `docs/data_dictionary.md`, `report/data/SUMMARY.md` (bảng "Từng phiên") |
+| 4 | Dữ liệu | SSI FastConnect (nguồn chính): endpoint, kênh, tần suất, làm sạch; vì sao các phiên được ghi qua SSI (NEO cần IP cố định); số phiên, bản ghi, độ phủ, khoảng trống | `docs/ssi_notes.md`, `docs/neo_api_notes.md`, `docs/data_dictionary.md`, `report/data/SUMMARY.md` (bảng "Từng phiên") |
 | 5 | Phương pháp | công thức, giả định, cơ sở ngưỡng, trọng số và độ nhạy | `docs/methodology.md` |
 | 6 | Triển khai | bản web 5 tab (ảnh `docs/img/final/`), bot Telegram, dashboard Streamlit cục bộ; trạng thái lỗi/dữ liệu cũ | web production, `docs/test_plan.md` §2 |
 | 7 | Kiểm thử và kết quả | số ca pytest/vitest (đếm bằng lệnh); đối chiếu bảng giá; IC trong/ngoài mẫu; tần suất cảnh báo theo mức và quy tắc; lỗi đã thử | `report/data/SUMMARY.md`, `docs/test_plan.md` |
@@ -53,18 +53,17 @@ Có tái sử dụng có chọn lọc từ dự án cá nhân trước của tá
 
 ## Checklist hoàn thiện trước khi nộp (30/11/2026)
 
-- [x] Ghi thêm phiên 26/11 và 27/11: đã có trong `report/data/SUMMARY.md` (6 phiên, 3 phiên đủ).
+- [x] Ghi thêm phiên 26/11, 27/11 và 30/11: đã có trong `report/data/SUMMARY.md` (7 phiên, 4 phiên đủ).
 - [x] `report/data/SUMMARY.md` sinh lại bằng `neopulse report-data` sau hiệu chỉnh (28/11/2026) và đã commit.
-- [ ] Phần 1 và 4 của báo cáo: nêu việc đã xin ý kiến giảng viên dùng SSI thay NEO; điền ngày và hình thức chấp thuận vào chỗ `[ngày]`, `[hình thức]` trong README.
 - [x] Ảnh dữ liệu thật cuối ở `docs/img/final/` (desktop và điện thoại, phiên 27/11); ảnh `_sim` chỉ dùng minh họa và ghi rõ "mô phỏng".
 - [x] Bảng IC và tần suất cảnh báo trong báo cáo khớp `report/data/SUMMARY.md`; đã nêu số phiên trong/ngoài mẫu và giới hạn.
 - [ ] Ảnh đối chiếu 3–5 mã với bảng giá công khai cùng thời điểm; ảnh thử lỗi (dừng bộ ghi, web báo dữ liệu cũ).
 - [x] Báo cáo đã ghi việc dùng công cụ AI hỗ trợ lập trình và biên tập (Mục 13 của đề).
 
-## Kịch bản tham khảo (5–7 phút; bản video hiện có dài 9 phút 26 giây)
+## Kịch bản tham khảo (5–7 phút; bản video hiện có dài 6 phút 19 giây)
 
 1. **Vấn đề và người dùng** (30 giây): nhà đầu tư cá nhân cần biết trong phiên thị trường đang thế nào, vì sao, mã nào bất thường.
-2. **Dữ liệu** (1 phút): `neopulse check` (chỉ in trạng thái khóa), log `out/record_YYYYMMDD.log` của phiên đang ghi; nói ngắn vì sao dùng SSI thay NEO và đã được chấp thuận.
+2. **Dữ liệu** (1 phút): `neopulse check` (chỉ in trạng thái khóa), log `out/record_YYYYMMDD.log` của phiên đang ghi; nói ngắn vì sao các phiên được ghi qua SSI FastConnect.
 3. **Bản web** (2–3 phút), https://neopulse-radar.vercel.app/thi-truong: Tổng quan (điểm nhịp, độ rộng, trạng thái dữ liệu), Vì sao? (ngành, khối ngoại, phái sinh), Bất thường (lọc mức, đọc căn cứ một cảnh báo), Chi tiết mã (sổ lệnh, trượt giá), Phương pháp & kiểm chứng. Mở một trang doanh nghiệp.
 4. **Bot Telegram** (1 phút): `/thitruong`, `/canhbao`, bấm vào mã để mở thẻ mã, `/caidat` (bản tin 08:30 và 15:00).
 5. **Độ tin cậy** (1 phút): bảng từng phiên và IC trong `report/data/SUMMARY.md`; nói rõ ít phiên, phiên ghi thiếu và vì sao IC chỉ mang tính minh họa.

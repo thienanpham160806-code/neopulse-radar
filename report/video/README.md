@@ -1,6 +1,6 @@
 # Video trình diễn NeoPulse Radar
 
-- [Bản hoàn chỉnh, 1920 × 1080, có thuyết minh và phụ đề](K244141653_PhamNgocThienAn_Demo.mp4): khoảng 9 phút 26 giây.
+- [Bản hoàn chỉnh, 1920 × 1080, có thuyết minh và phụ đề](K244141653_PhamNgocThienAn_Demo.mp4): khoảng 6 phút 19 giây.
 - [Phụ đề tiếng Việt dạng SRT](K244141653_PhamNgocThienAn_Demo.srt).
 
 Video giới thiệu vấn đề, kiến trúc, giao diện thị trường và doanh nghiệp, kết quả kiểm thử, kiểm chứng cùng giới hạn dữ liệu. Các số liệu minh họa là bản dữ liệu đã lưu, không phải luồng giá hiện tại.

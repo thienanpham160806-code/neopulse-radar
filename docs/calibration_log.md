@@ -337,3 +337,14 @@ Trước: mã ở 4dcfb34 (chạy lại bằng worktree). Sau: mã cuối (gồm
   - Ngân sách là lựa chọn thiết kế, không phải kết quả thống kê.
   - Không có "đáp án đúng" cho dữ liệu thật, nên không đo được độ chính xác trên dữ liệu thật.
   - Mô phỏng không có KL nền, nên không kiểm được ngưỡng RVOL.
+
+## Phiên ngoài mẫu bổ sung 30/11/2026 (chỉ báo cáo, không chỉnh ngưỡng)
+
+Phiên 30/11 được ghi sau khi tham số đã khóa ở bước `final`, nên chỉ chạy với ngưỡng sau hiệu chỉnh (số liệu từ `neopulse report-data`, xem `report/data/SUMMARY.md`): 293 cảnh báo, trong đó 30 CAO. Tính chung ba phiên ngoài mẫu 26, 27 và 30/11 (30 mã):
+
+| chỉ số | sau hiệu chỉnh |
+|---|---|
+| CAO/mã/phiên ngoài mẫu | 1,444 |
+| tổng/mã/phiên ngoài mẫu | 10,744 |
+
+CAO vẫn vượt ngân sách 1. Theo nguyên tắc ở trên, ngưỡng không được chỉnh lại theo kết quả ngoài mẫu.

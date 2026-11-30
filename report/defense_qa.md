@@ -1,6 +1,6 @@
 # Câu hỏi bảo vệ có thể gặp
 
-Mỗi câu trả lời dẫn tới chỗ trong mã. Số liệu lấy từ [report/data/SUMMARY.md](data/SUMMARY.md), sinh ngày 28/11/2026 từ 6 phiên SSI thật.
+Mỗi câu trả lời dẫn tới chỗ trong mã. Số liệu lấy từ [report/data/SUMMARY.md](data/SUMMARY.md), sinh ngày 30/11/2026 từ 7 phiên SSI thật.
 
 ## Chỉ báo sổ lệnh
 
@@ -35,7 +35,7 @@ Mỗi câu trả lời dẫn tới chỗ trong mã. Số liệu lấy từ [repo
 
 **Chọn ngưỡng như vậy có quá khớp không?**
 - Có rủi ro. Cách giảm rủi ro: chọn tham số chỉ trên 19, 20, 23, 25/11; ghi mọi lần thử kể cả phương án bị loại; báo kết quả ngoài mẫu như nó là.
-- Ngoài mẫu (26–27/11), CAO là 1,67 cảnh báo trên một mã một phiên, **vượt** ngân sách 1. Không chỉnh lại theo kết quả đó.
+- Ngoài mẫu (26, 27 và 30/11), CAO là 1,44 cảnh báo trên một mã một phiên (riêng 26–27/11 là 1,67), **vượt** ngân sách 1. Không chỉnh lại theo kết quả đó.
 
 ## Điểm nhịp
 
@@ -90,12 +90,12 @@ Mỗi câu trả lời dẫn tới chỗ trong mã. Số liệu lấy từ [repo
 
 **Vì sao đổi NEO sang SSI?**
 - NEO đăng nhập `/auth/token` được, nhưng mọi API dữ liệu trả `NEOINP000401` vì cần đăng ký IP cố định. Mạng ký túc xá dùng IP động ([docs/neo_api_notes.md](../docs/neo_api_notes.md)).
-- Giảng viên đồng ý dùng SSI FastConnect. Theo hướng dẫn của giảng viên, dùng nguồn nào cũng được miễn đáp ứng đủ yêu cầu của đề.
+- Đề cho phép dùng SSI FastConnect hoặc NEO API; các phiên được ghi qua SSI FastConnect.
 - `ssi/adapter.py` đổi khung tin SSI về cùng lược đồ với NEO, nên phần còn lại dùng chung. Lớp NEO vẫn có, kiểm thử bằng máy chủ giả.
 
 **Dữ liệu thiếu thì sao?**
-- Có 6 phiên, trong đó 3 phiên đủ (25–27/11). Phiên đủ nghĩa là ≥ 90% mã ghi trọn giờ khớp lệnh.
-- Kết luận ghi rõ chỉ có 2 phiên ngoài mẫu. Thiếu dữ liệu thì hiện "chưa có", không suy diễn.
+- Có 7 phiên, trong đó 4 phiên đủ (25, 26, 27 và 30/11). Phiên đủ nghĩa là ≥ 90% mã ghi trọn giờ khớp lệnh.
+- Kết luận ghi rõ chỉ có 3 phiên ngoài mẫu. Thiếu dữ liệu thì hiện "chưa có", không suy diễn.
 
 ## Bảo mật và an toàn
 

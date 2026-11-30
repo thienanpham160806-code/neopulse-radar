@@ -23,7 +23,7 @@ Bản Word, phụ đề và hướng dẫn nộp bài: [`report/`](report/README
 ## Kết quả chính
 
 - **Dữ liệu thật đã thu.** Bộ ghi SSI FastConnect ghi sổ lệnh 3 mức, khối ngoại và chỉ số của rổ VN30 vào SQLite từ 19/11/2026. Số phiên, số bản ghi, độ phủ và khoảng trống từng phiên **sinh tự động** bằng `neopulse report-data` vào [`report/data/SUMMARY.md`](report/data/SUMMARY.md); không ghi cứng ở đây để khỏi lệch khi có phiên mới.
-- **SSI thay NEO API, có chấp thuận của giảng viên.** Đăng nhập NEO `/auth/token` thành công, nhưng mọi API dữ liệu trả `NEOINP000401` vì NEO bắt buộc đăng ký IP cố định (IP whitelist); mạng ký túc xá dùng IP động. Tác giả đã xin ý kiến và giảng viên đồng ý dùng SSI FastConnect (ngày chấp thuận: [ngày], hình thức: [hình thức]); theo hướng dẫn của giảng viên, dùng nguồn nào cũng được miễn đáp ứng đủ yêu cầu của đề. Lớp NEO vẫn giữ làm nguồn dự phòng; chi tiết lần thử ở [`docs/neo_api_notes.md`](docs/neo_api_notes.md).
+- **Hai nguồn dữ liệu: SSI FastConnect và NEO API.** Các phiên được ghi qua SSI FastConnect. Với NEO, đăng nhập `/auth/token` thành công, nhưng các API dữ liệu trả `NEOINP000401` vì NEO yêu cầu đăng ký IP cố định (IP whitelist), trong khi máy ghi dùng mạng IP động. Lớp NEO dùng chung lược đồ và giữ làm nguồn dự phòng; chi tiết lần thử ở [`docs/neo_api_notes.md`](docs/neo_api_notes.md).
 - **Cảnh báo hiệu chỉnh trên dữ liệu thật, chống quá khớp.** Ngưỡng chọn chỉ trên 4 phiên trong mẫu theo ngân sách cảnh báo, ghi mọi lần thử kể cả phương án bị loại ([`docs/calibration_log.md`](docs/calibration_log.md)); kết quả ngoài mẫu báo nguyên, kể cả khi vượt ngân sách.
 - **Kiểm chứng trung thực.** Tín hiệu sổ lệnh có liên hệ thống kê với biến động giá giữa kế tiếp (IC, t Newey-West, placebo), nhưng **không còn dương sau độ chênh giá mua-bán và phí giả định**. Số và kết luận sinh tự động ở [`SUMMARY.md`](report/data/SUMMARY.md#kết-luận).
 - **Một sản phẩm, hai nguồn.** Khung tin SSI được `ssi/adapter.py` đổi về cùng lược đồ thô với NEO, nên chuẩn hóa, lưu trữ, logic tài chính và giao diện dùng chung. Đổi nguồn bằng một biến `NEOPULSE_SOURCE`.
@@ -47,7 +47,7 @@ Bản Word, phụ đề và hướng dẫn nộp bài: [`report/`](report/README
 
 | Nguồn | Nội dung | Trạng thái |
 |---|---|---|
-| [SSI FastConnect Data v3](https://developers.ssi.com.vn) | REST (`securitiesByBoard`, chỉ số, lịch sử ngày) và streaming giá, sổ lệnh 3 mức, khối ngoại, chỉ số | **Nguồn chính**, ghi từ 19/11/2026. Dùng thay NEO API, giảng viên đã đồng ý |
+| [SSI FastConnect Data v3](https://developers.ssi.com.vn) | REST (`securitiesByBoard`, chỉ số, lịch sử ngày) và streaming giá, sổ lệnh 3 mức, khối ngoại, chỉ số | **Nguồn chính**, ghi từ 19/11/2026 |
 | [NEO API v1.0.0 (VPBankS)](https://neoinvest.vpbanks.com.vn/neo-openapi/docs/overview) | `stockDetail*`, `marketIndexDetail`, `marketStatus`; WebSocket `stockInfo`, `marketInfo`, `marketSession` | **Dự phòng.** Lớp kết nối hoàn chỉnh, kiểm thử bằng máy chủ giả; chưa lấy được dữ liệu vì cần IP cố định |
 | [vnstock](https://github.com/thinh-vu/vnstock) (Vietcap) | Phân ngành, khối lượng trung bình 20 phiên, báo cáo tài chính năm cho trang doanh nghiệp | Chỉ làm dữ liệu tham chiếu và dự phòng |
 | Bộ mô phỏng (`neo_api/sim.py`) | Phiên giả lập có sự kiện cài sẵn để kiểm thử độ thu hồi cảnh báo | Luôn ghi `source='sim'`, giao diện gắn nhãn MÔ PHỎNG |
@@ -89,7 +89,7 @@ Nguyên tắc tính toán:
 - **Không nhìn trước tương lai.** Mọi thống kê nền (median, MAD, khối lượng kỳ vọng) chỉ dùng dữ liệu trước thời điểm đang xét.
 - **So với chính mã đó.** Ngưỡng bất thường đo theo phân phối trong phiên của từng mã, không dùng một ngưỡng chung cho cả rổ.
 - **Python tính, giao diện chỉ hiển thị.** Web và dashboard không tính lại công thức tài chính; thiếu dữ liệu thì hiện "chưa có", không bịa số.
-- **Kiểm chứng ngoài mẫu.** IC tách theo thời gian (19, 20, 23, 25/11 trong mẫu; 26, 27/11 ngoài mẫu), kèm t Newey-West, t theo phiên, placebo và Q5−Q1 sau chi phí; báo cáo kể cả khi kết quả bất lợi.
+- **Kiểm chứng ngoài mẫu.** IC tách theo thời gian (19, 20, 23, 25/11 trong mẫu; 26, 27, 30/11 ngoài mẫu), kèm t Newey-West, t theo phiên, placebo và Q5−Q1 sau chi phí; báo cáo kể cả khi kết quả bất lợi.
 
 Đầy đủ công thức, giả định, cơ sở ngưỡng và tài liệu tham khảo: [`docs/methodology.md`](docs/methodology.md).
 
@@ -246,9 +246,9 @@ Bộ mô phỏng · Dữ liệu MÔ PHỎNG · Không phải lời khuyên đầ
 
 ## Hạn chế
 
-- 6 phiên thật, trong đó chỉ 3 phiên đủ (25–27/11); 19, 20, 23/11 ghi thiếu (máy bật muộn, mất mạng). Chỉ có 2 phiên ngoài mẫu nên mọi kết luận kiểm chứng còn yếu. Độ phủ từng phiên ở [`SUMMARY.md`](report/data/SUMMARY.md). Các hình và số có hậu tố `_sim` là mô phỏng.
+- 7 phiên thật, trong đó 4 phiên đủ (25, 26, 27 và 30/11); 19, 20, 23/11 ghi thiếu (máy bật muộn, mất mạng). Chỉ có 3 phiên ngoài mẫu nên mọi kết luận kiểm chứng còn yếu. Độ phủ từng phiên ở [`SUMMARY.md`](report/data/SUMMARY.md). Các hình và số có hậu tố `_sim` là mô phỏng.
 - **IC sau chi phí âm.** Liên hệ thống kê có thật trên dữ liệu đã thu, nhưng benchmark giả định chỉ mua nhóm tín hiệu cao (mua ở giá bán, bán ở giá mua, phí giả định 0,15%/chiều) âm ở mọi cặp tín hiệu × tầm nhìn: không phải tín hiệu giao dịch. Benchmark chưa mô hình khả năng khớp, tồn kho, thanh toán.
-- Cảnh báo ngoài mẫu vượt ngân sách (CAO 1,67 trên một mã một phiên so với mục tiêu 1); ngưỡng chọn trên 4 phiên có thể chưa ổn định khi thị trường sôi động hơn. Mô phỏng không kiểm được ngưỡng RVOL.
+- Cảnh báo ngoài mẫu vượt ngân sách (CAO 1,44 trên một mã một phiên tính chung 3 phiên ngoài mẫu, so với mục tiêu 1; riêng 26–27/11 là 1,67); ngưỡng chọn trên 4 phiên có thể chưa ổn định khi thị trường sôi động hơn. Mô phỏng không kiểm được ngưỡng RVOL.
 - Không lấy được dữ liệu NEO API thật vì yêu cầu IP cố định; dùng SSI FastConnect thay thế với sự đồng ý của giảng viên.
 - Bộ ghi chạy trên laptop: máy tắt hoặc ngủ đông thì mất dữ liệu (phiên 23/11/2026 thiếu 09:00–10:16 vì máy khởi động lúc 10:09). Đã thêm chạy bù khi đăng nhập và cảnh báo sức khỏe qua Telegram, nhưng không thay được việc giữ máy bật.
 - RVOL dùng đường phân bổ khối lượng thực nghiệm chỉ khi có ít nhất 3 phiên ghi trọn giờ khớp lệnh (09:15–14:45); trước đó dùng giả định phân bổ đều theo phút, vốn bỏ qua hình chữ U của khối lượng trong ngày.
