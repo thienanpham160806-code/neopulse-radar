@@ -60,3 +60,14 @@ phiên,quy tắc,mức,số cảnh báo
 2026-11-27,spread_blowout,TRUNG BÌNH,43
 2026-11-27,volume_spike,CAO,21
 2026-11-27,volume_spike,TRUNG BÌNH,72
+2026-11-30,book_pressure,CAO,1
+2026-11-30,book_pressure,THẤP,63
+2026-11-30,foreign_flow,CAO,3
+2026-11-30,foreign_flow,TRUNG BÌNH,66
+2026-11-30,near_limit,THẤP,1
+2026-11-30,price_jump,CAO,4
+2026-11-30,price_jump,TRUNG BÌNH,25
+2026-11-30,spread_blowout,CAO,3
+2026-11-30,spread_blowout,TRUNG BÌNH,41
+2026-11-30,volume_spike,CAO,19
+2026-11-30,volume_spike,TRUNG BÌNH,67
